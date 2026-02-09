@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alke Wallet - Gestión de Fondos</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+  /* ESTILO DE EMERGENCIA - SE ACTIVA SÍ O SÍ */
+  body { background-color: #0f0f0f !important; color: white !important; }
+  .card, .container, .navbar { background-color: #1c1c1c !important; color: white !important; border: 1px solid #333 !important; }
+  .btn-primary, .btn-success, button { background-color: #00c853 !important; border: none !important; color: black !important; font-weight: bold !important; }
+  input, .form-control { background-color: #2b2b2b !important; color: white !important; border: 1px solid #444 !important; }
+  #currentBalance, #balance, h2, .text-primary { color: #00c853 !important; }
+</style>
+</head>
+<body class="bg-fintech">
+
+    <div class="container py-5">
+        <div class="card fintech-card shadow-lg mx-auto" style="max-width: 800px;">
+            <div class="card-header border-0 bg-transparent text-center pt-4">
+                <h1 class="display-4 font-weight-bold text-success">Mi Billetera</h1>
+            </div>
+            
+            <div class="card-body p-4">
+                <div id="alert-container"></div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="p-3 rounded bg-dark-input">
+                            <label for="amount" class="h5">Monto de la operación</label>
+                            <div class="input-group mb-3">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">$</span>
+                                </div>
+                                <input type="number" id="amount" class="form-control form-control-lg" placeholder="0">
+                            </div>
+                            <div class="d-flex">
+                                <button id="depositBtn" class="btn btn-fintech flex-grow-1 mr-2">
+                                    <i class="fas fa-plus-circle"></i> Depositar
+                                </button>
+                                <button id="withdrawBtn" class="btn btn-outline-danger flex-grow-1">
+                                    <i class="fas fa-minus-circle"></i> Retirar
+                                </button>
+                            </div>
+                            <p id="leyenda-monto" class="mt-3 text-success small font-italic" style="display:none;"></p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 text-center d-flex flex-column justify-content-center">
+                        <div class="saldo-box p-4 rounded shadow-sm">
+                            <h2 class="h5 text-muted text-uppercase">Saldo Disponible</h2>
+                            <p id="balance" class="display-3 font-weight-bold mb-0 text-white">$0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer border-0 bg-transparent text-center pb-4">
+                <button onclick="window.location.href='menu.html'" class="btn btn-link text-success">
+                    <i class="fas fa-arrow-left"></i> Volver al Menú Principal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
